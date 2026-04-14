@@ -1,3 +1,12 @@
+# coding:utf-8
+"""
+【核心路由导航表】
+1. 动态前缀：基于 schemaName (数据库名) 动态生成 URL 访问命名空间。
+2. 通用分发：利用正则匹配（re_path）实现前端页面与后台管理组件的通用化映射与跳转。
+3. 框架自适应：自动检测并切换 Vue.js (dist 目录) 与传统 jQuery 模式的后台访问路径。
+4. 业务整合：挂载主业务应用 main.urls，实现业务逻辑与静态资源的统一路由。
+"""
+
 """dj2 URL Configuration
 
 The `urlpatterns` list routes URLs to views. For more information please see:

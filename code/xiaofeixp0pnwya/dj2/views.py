@@ -1,4 +1,11 @@
 # coding:utf-8
+"""
+【通用视图与动态资源调度模块】
+1. 静态资源路由：利用 check_suffix 函数自动识别并分发 JS、CSS、图片、视频等多种 MIME 类型的静态资源。
+2. 路径动态映射：配合 re_path 接收多级路径参数（p1-p4），实现对 templates 目录下各级子目录文件的灵活读取。
+3. 前端框架适配：内置对 Vue (dist目录) 与传统 HTML 模板的自动兼容寻址逻辑。
+4. 核心接口预留：提供 index、test 等基础 JSON 响应函数，用于系统运行状态检测及后续业务扩展。
+"""
 import os,sys
 from django.http import JsonResponse, HttpResponse
 from django.apps import apps

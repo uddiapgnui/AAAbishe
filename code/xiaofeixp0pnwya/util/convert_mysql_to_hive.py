@@ -1,4 +1,14 @@
-# coding: utf-8
+# coding:utf-8
+"""
+【工具类】MySQL 转 Hive SQL 转换插件 (SQL Dialect Converter)
+主要功能：
+1. 语法转换：自动将 MySQL 风格的 DDL (建表/删表) 和 DML (插入数据) 语句转换为 HiveQL 语法。
+2. 类型映射：通过内置映射表，将 MySQL 的 varchar、datetime、decimal 等类型自动适配为 Hive 的数据格式。
+3. 自动化补全：在转换过程中自动添加 'IF NOT EXISTS' 声明，并根据配置补全 Hive 数据库前缀。
+4. SQL 清洗：利用 sqlparse 库解析复杂的 SQL 令牌流，去除 MySQL 独有的反引号与注释干扰。
+
+使用场景：主要用于 Hadoop 大数据项目的初始化阶段，将业务数据库(MySQL)中的用户消费数据迁移至 Hive 数据仓库。
+"""
 
 import re
 

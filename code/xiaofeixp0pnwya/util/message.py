@@ -1,4 +1,13 @@
 # coding:utf-8
+"""
+【工具类】全局业务响应消息定义 (Business Response Messages)
+主要功能：
+1. 文案管理：集中定义项目中所有业务状态码对应的中文提示信息。
+2. 提示规范化：确保前端弹窗或日志输出的错误提示语在全系统内保持一致。
+3. 维护便捷：实现提示文字与逻辑代码的分离，方便后期统一修改提示风格或进行国际化扩展。
+
+使用场景：与 codes.py 配合使用，作为 JsonResponse 的消息字段返回给客户端用户。
+"""
 normal_code = "正常"
 redirect_code = "跳转"
 temporary_redirect_code = "暂时跳转"

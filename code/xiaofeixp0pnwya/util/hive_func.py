@@ -1,5 +1,14 @@
-# coding: utf-8
+# coding:utf-8
+"""
+【核心逻辑类】Hive 指令自动化执行模块 (Hive Execution Engine)
+主要功能：
+1. 语法桥接：调用 ConvertMySQLToHive 将原始 MySQL 语句实时转换为 HiveQL 兼容格式。
+2. 自动化执行：通过 impala.dbapi 驱动连接 HiveServer2，实现 SQL 指令在 Hadoop 集群的批量运行。
+3. 鲁棒性管理：内置异常处理机制，针对单条 SQL 的执行失败进行捕获与日志记录，确保任务流持续运行。
+4. 资源控制：负责 Hive 数据库连接的开启、游标管理及会话关闭。
 
+使用场景：作为数据同步的关键路径，将 Django 端的业务模型定义或数据记录同步到大数据计算平台。
+"""
 from impala.dbapi import connect
 
 from dj2.settings import dbName

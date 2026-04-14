@@ -1,5 +1,15 @@
-#coding:utf-8
+# coding:utf-8
+"""
+【工具类】百度智能云 AI 服务集成模块 (Baidu Cloud BCE API)
+主要功能：
+1. 自动鉴权：自动从配置数据库获取 API Key，实现 OAuth 2.0 令牌 (Access Token) 的获取与更新。
+2. 图像识别：集成通用物体、菜品、动物、植物及车型等多种图像智能识别接口。
+3. 人脸分析：提供人脸对比分值计算及人体数量统计功能。
+4. 自然语言处理：实现文本情感倾向分析（正/中/负向）及多语言文本/图片翻译。
+5. OCR 与语音：提供图片文字提取 (OCR) 及语音转文字 (ASR) 接口的封装。
 
+技术实现：基于百度 AI 开放平台 REST API，通过 requests/urllib 模块发送 Base64 编码后的数据进行调用。
+"""
 import os
 import urllib.request, json
 import base64

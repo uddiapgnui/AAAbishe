@@ -1,3 +1,14 @@
+# coding:utf-8
+"""
+【工具类】高级文件加密/解密模块 (File Security Encryptor)
+主要功能：
+1. 多算法支持：集成 AES (16/24/32字节密钥) 与 TripleDES 对称加密算法。
+2. 动态密钥派生：利用 PBKDF2HMAC 结合随机盐值 (Salt) 生成高强度密钥，防止彩虹表攻击。
+3. 高效处理：支持文件分块读写 (Chunking)，可处理超大容量的二进制文件而不占用过多内存。
+4. 完整生命周期：涵盖从随机 IV 生成、PKCS7 数据填充到加密文件头部信息管理的全过程。
+
+使用场景：主要用于对项目中敏感的本地数据文件（如 Hadoop 原始日志、MySQL 备份脚本等）进行高强度加密。
+"""
 import os
 
 from cryptography.hazmat.backends import default_backend

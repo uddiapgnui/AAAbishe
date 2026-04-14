@@ -1,4 +1,14 @@
 # coding:utf-8
+"""
+【工具类】全局业务状态码定义 (Business Logic Response Codes)
+
+主要功能：
+1. 统一标准：定义了项目中前后端通信所遵循的自定义错误码，规范返回数据格式。
+2. 异常分类：涵盖了参数校验(10xxx)、业务逻辑/数据库异常(10xxx)、身份认证与权限(20xxx)以及系统级错误(40xxx)。
+3. 解耦维护：将硬编码的数字常量化，方便在 Views 和 Utils 中引用，提高代码的可读性和维护性。
+
+使用说明：通常配合 JsonResponse 返回给前端，用于指导前端 UI 根据不同 code 弹出相应的提示信息。
+"""
 normal_code = 0  # 正常
 redirect_code = 301  # 跳转
 temporary_redirect_code = 302  # 暂时跳转

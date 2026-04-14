@@ -1,4 +1,14 @@
 # coding:utf-8
+"""
+【工具类】身份认证与鉴权模块 (Authentication & Authorization)
+主要功能：
+1. 登录认证 (authenticate)：验证用户信息并生成基于 Base64 编码的 Token 令牌。
+2. 身份识别 (identify)：拦截请求并解析 Header 中的 Token，通过数据库匹配校验用户合法性。
+3. 状态维护：验证通过后将用户信息及所属表名存入 session，供后续视图调用。
+4. 信息提取 (getTokenInfo)：解析 Token 密文并还原为原始的用户参数字典。
+
+技术实现：采用自定义 Token 机制，通过 Django 动态模型获取 (apps.get_models) 实现跨表的通用鉴权。
+"""
 import base64, copy
 from django.http import JsonResponse
 from django.apps import apps

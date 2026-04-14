@@ -1,3 +1,7 @@
+# 初始化数据库脚本，
+# 实现自动化创建并数据库，
+# 具有一键初始化表的功能
+
 # coding:utf-8
 import click,py_compile,os
 from configparser import ConfigParser

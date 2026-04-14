@@ -1,3 +1,5 @@
+# 无论前端是通过 URL 发送的参数（GET），还是通过表单或 JSON 发送的数据（POST）
+# 都通过统一抓取出来，清洗干净，然后存在一个固定的地方供后续代码调用。
 #coding:utf-8
 import json,copy
 from django.utils.deprecation import MiddlewareMixin

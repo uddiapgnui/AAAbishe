@@ -1,3 +1,4 @@
+#建立中间键白名单。
 #coding:utf-8
 
 from django.utils.deprecation import MiddlewareMixin

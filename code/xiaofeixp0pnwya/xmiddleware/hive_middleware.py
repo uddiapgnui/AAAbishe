@@ -1,3 +1,7 @@
+# 每当数据库存入一条数据，就往hive中复制一份；
+# 用于监控SQL查询；
+# 精准拦截INSERT；仅看插入
+
 # coding:utf-8
 
 from django.db import connection
